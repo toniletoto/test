@@ -1,0 +1,2275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil | Tribunal Judiciaire de Marseille - Ministère de la Justice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue-france: #000091;
+      --blue-france-hover: #1212ff;
+      --blue-france-soft: #f5f5fe;
+      --red-marianne: #e1000f;
+      --text-default: #161616;
+      --text-mention: #666666;
+      --border-default: #dddddd;
+      --border-light: #e5e5e5;
+      --bg-default: #ffffff;
+      --bg-alt: #f6f6f6;
+      --input-bg: #eef2ff;
+      --success-bg: #e8f8ee;
+      --success-text: #18753c;
+      --error-bg: #ffe9e9;
+      --error-text: #ce0500;
+      --shadow-header: 0 4px 12px rgba(0, 0, 145, 0.05);
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-default);
+      background-color: var(--bg-default);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* EN-TÊTE */
+    header {
+      background-color: var(--bg-default);
+      box-shadow: var(--shadow-header);
+      position: relative;
+      z-index: 10;
+    }
+
+    .header-top {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.35rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .fr-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-decoration: none;
+      color: var(--text-default);
+      cursor: pointer;
+    }
+
+    .tricolore {
+      display: flex;
+      width: 38px;
+      height: 14px;
+      margin-bottom: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .tricolore span:nth-child(1) { flex: 1; background-color: var(--blue-france); }
+    .tricolore span:nth-child(2) { flex: 1; background-color: #ffffff; }
+    .tricolore span:nth-child(3) { flex: 1; background-color: var(--red-marianne); }
+
+    .fr-logo-text {
+      font-weight: 800;
+      font-size: 0.9rem;
+      line-height: 1.08;
+      text-transform: uppercase;
+    }
+
+    .fr-devise {
+      font-size: 0.65rem;
+      font-style: italic;
+      margin-top: 4px;
+      color: var(--text-mention);
+    }
+
+    .service-title {
+      border-left: 1px solid var(--border-default);
+      padding-left: 1.75rem;
+    }
+
+    .service-title h1 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-default);
+      line-height: 1.2;
+    }
+
+    .service-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-mention);
+      font-weight: 600;
+    }
+
+    /* RECHERCHE */
+    .search-bar {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .search-bar input {
+      background-color: var(--bg-alt);
+      border: none;
+      border-bottom: 2px solid var(--blue-france);
+      padding: 0.65rem 1rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      width: 245px;
+      outline: none;
+      color: var(--text-default);
+    }
+
+    .search-bar input:focus {
+      background-color: var(--blue-france-soft);
+    }
+
+    .search-bar button {
+      background-color: var(--blue-france);
+      color: #ffffff;
+      border: none;
+      padding: 0 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-bar button:hover {
+      background-color: var(--blue-france-hover);
+    }
+
+    /* NAVIGATION */
+    nav {
+      border-top: 1px solid var(--border-light);
+      background-color: var(--bg-default);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-item a {
+      display: inline-block;
+      padding: 1rem 1.25rem;
+      text-decoration: none;
+      color: var(--blue-france);
+      font-weight: 700;
+      font-size: 0.95rem;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .nav-item a:hover {
+      background-color: var(--blue-france-soft);
+    }
+
+    .nav-item a.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background-color: var(--blue-france);
+    }
+
+    .btn-nav-login {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: #ffffff;
+      color: var(--blue-france);
+      border: 1.5px solid var(--blue-france);
+      padding: 0.45rem 1.05rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav-login:hover,
+    .btn-nav-login.active-btn {
+      background-color: var(--blue-france);
+      color: #ffffff;
+    }
+
+    .user-session-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.85rem;
+      padding: 0.4rem 0;
+    }
+
+    .user-badge {
+      background-color: var(--blue-france-soft);
+      color: var(--blue-france);
+      padding: 0.35rem 0.8rem;
+      font-weight: 700;
+      border-left: 3px solid var(--blue-france);
+    }
+
+    .btn-logout {
+      background: #ffffff;
+      border: 1.5px solid var(--red-marianne);
+      color: var(--red-marianne);
+      padding: 0.35rem 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-logout:hover {
+      background-color: var(--red-marianne);
+      color: #ffffff;
+    }
+
+    /* ZONE PRINCIPALE */
+    main {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    .hero-section {
+      background-color: var(--blue-france-soft);
+      border-left: 4px solid var(--blue-france);
+      padding: 2.25rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--blue-france);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .hero-section h2 {
+      font-size: 1.95rem;
+      font-weight: 800;
+      color: var(--blue-france);
+      margin-bottom: 0.85rem;
+      line-height: 1.25;
+    }
+
+    .hero-section p {
+      font-size: 1.05rem;
+      color: var(--text-default);
+      max-width: 850px;
+    }
+
+    /* CONNEXION */
+    .login-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 860px) {
+      .login-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .login-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .info-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--blue-france);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .info-eyebrow svg {
+      fill: var(--blue-france);
+    }
+
+    .login-info-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text-default);
+      line-height: 1.25;
+      margin-bottom: 1.75rem;
+    }
+
+    .info-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .info-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      font-size: 0.93rem;
+      color: #333333;
+      line-height: 1.5;
+    }
+
+    .info-features svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--blue-france);
+    }
+
+    .greffe-callout {
+      background-color: var(--bg-alt);
+      border-left: 3px solid var(--blue-france);
+      padding: 1rem 1.25rem;
+      font-size: 0.86rem;
+      color: var(--text-mention);
+    }
+
+    .space-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--bg-alt);
+      padding: 0.35rem;
+      border: 1px solid var(--border-light);
+      margin-bottom: 1.75rem;
+    }
+
+    .space-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1rem;
+      border: none;
+      background: transparent;
+      color: #333333;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .space-tab.active {
+      background-color: #ffffff;
+      color: var(--blue-france);
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      color: var(--text-default);
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      background-color: var(--blue-france-soft);
+      border: 1px solid #d5d5f8;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.35rem;
+      cursor: pointer;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--blue-france);
+      margin-top: 2px;
+      cursor: pointer;
+    }
+
+    .checkbox-label-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--blue-france);
+      line-height: 1.35;
+    }
+
+    .checkbox-subtext {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-mention);
+      margin-top: 0.15rem;
+    }
+
+    .dsfr-input {
+      width: 100%;
+      background-color: var(--input-bg);
+      border: none;
+      border-bottom: 2px solid #3a3a3a;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text-default);
+      outline: none;
+    }
+
+    .dsfr-input:focus {
+      border-bottom-color: var(--blue-france);
+      background-color: #e2e8ff;
+    }
+
+    .btn-primary-full {
+      width: 100%;
+      background-color: var(--blue-france);
+      color: #ffffff;
+      border: none;
+      padding: 0.9rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .btn-primary-full:hover {
+      background-color: var(--blue-france-hover);
+    }
+
+    .btn-secondary-cancel {
+      width: 100%;
+      background-color: #ffffff;
+      color: var(--text-default);
+      border: 1px solid var(--border-default);
+      padding: 0.7rem 1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      margin-top: 0.6rem;
+    }
+
+    .btn-secondary-cancel:hover {
+      background-color: var(--bg-alt);
+    }
+
+    .alert-box {
+      margin-top: 1.15rem;
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .alert-error {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border-left: 3px solid var(--error-text);
+    }
+
+    .alert-success {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border-left: 3px solid var(--success-text);
+    }
+
+    .demo-hint {
+      margin-top: 1.25rem;
+      font-size: 0.78rem;
+      color: var(--text-mention);
+      border-top: 1px dashed var(--border-default);
+      padding-top: 0.75rem;
+    }
+
+    /* INTRANET / CRÉATION DE COMPTE / SUIVI */
+    .intranet-header {
+      background-color: var(--blue-france-soft);
+      border-left: 4px solid var(--blue-france);
+      padding: 1.5rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .intranet-header h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--blue-france);
+    }
+
+    .intranet-header p {
+      font-size: 0.92rem;
+      color: var(--text-mention);
+    }
+
+    .save-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline-sm {
+      background-color: #ffffff;
+      color: var(--blue-france);
+      border: 1.5px solid var(--blue-france);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-outline-sm:hover {
+      background-color: var(--blue-france);
+      color: #ffffff;
+    }
+
+    .admin-workspace {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .admin-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-box {
+      border: 1px solid var(--border-light);
+      background-color: #ffffff;
+      padding: 2rem;
+      border-top: 4px solid var(--blue-france);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 1.75rem;
+    }
+
+    .panel-box h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--blue-france);
+      margin-bottom: 0.35rem;
+    }
+
+    .panel-subtitle {
+      font-size: 0.86rem;
+      color: var(--text-mention);
+      margin-bottom: 1.35rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .accounts-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .accounts-table th {
+      text-align: left;
+      background-color: var(--bg-alt);
+      padding: 0.7rem;
+      border-bottom: 2px solid var(--blue-france);
+      color: var(--text-default);
+      font-weight: 700;
+    }
+
+    .accounts-table td {
+      padding: 0.7rem;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: middle;
+    }
+
+    .role-tag {
+      display: inline-block;
+      padding: 0.18rem 0.5rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background-color: var(--blue-france-soft);
+      color: var(--blue-france);
+    }
+
+    .action-btns {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-edit-sm {
+      background-color: var(--blue-france-soft);
+      color: var(--blue-france);
+      border: 1px solid var(--blue-france);
+      padding: 0.3rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-edit-sm:hover {
+      background-color: var(--blue-france);
+      color: #ffffff;
+    }
+
+    .btn-delete-sm {
+      background-color: #fff5f5;
+      color: var(--error-text);
+      border: 1px solid var(--error-text);
+      padding: 0.3rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-delete-sm:hover {
+      background-color: var(--error-text);
+      color: #ffffff;
+    }
+
+    /* RÉCEPTION CÔTÉ PERSONNEL */
+    .reception-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .submission-card {
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--blue-france);
+      background-color: #ffffff;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .submission-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .submission-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--blue-france);
+    }
+
+    .submission-meta {
+      font-size: 0.82rem;
+      color: var(--text-mention);
+      margin-bottom: 0.6rem;
+    }
+
+    .submission-body {
+      font-size: 0.9rem;
+      color: var(--text-default);
+      background-color: var(--bg-alt);
+      padding: 0.8rem 1rem;
+      margin-bottom: 0.85rem;
+      white-space: pre-line;
+    }
+
+    .submission-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .status-select {
+      background-color: var(--input-bg);
+      border: none;
+      border-bottom: 2px solid var(--blue-france);
+      padding: 0.45rem 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--text-default);
+      cursor: pointer;
+    }
+
+    /* SYSTÈME DE COULEURS MODERNE PAR STATUT */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      border-radius: 2px;
+    }
+
+    .status-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .status-accepte {
+      background-color: #e6f6ec;
+      color: #136f38;
+      border: 1px solid #9ad9b2;
+    }
+
+    .status-accepte::before {
+      background-color: #18753c;
+    }
+
+    .status-refuse {
+      background-color: #fdeCEC;
+      color: #b30904;
+      border: 1px solid #f4b2b0;
+    }
+
+    .status-refuse::before {
+      background-color: #ce0500;
+    }
+
+    .status-attente {
+      background-color: #fff6e5;
+      color: #8f5300;
+      border: 1px solid #f3d28b;
+    }
+
+    .status-attente::before {
+      background-color: #b36800;
+    }
+
+    .card-accepte {
+      border-left-color: #18753c !important;
+      background-color: #fafdfb !important;
+    }
+
+    .card-refuse {
+      border-left-color: #ce0500 !important;
+      background-color: #fffafa !important;
+    }
+
+    .card-attente {
+      border-left-color: #b36800 !important;
+      background-color: #fffdf9 !important;
+    }
+
+    .dossier-fields-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.6rem 1rem;
+      background-color: var(--bg-alt);
+      border: 1px solid var(--border-light);
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.86rem;
+    }
+
+    .dossier-field-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-mention);
+    }
+
+    .dossier-field-value {
+      font-weight: 600;
+      color: var(--text-default);
+      word-break: break-word;
+    }
+
+    /* ONGLETS INTERNES DU CÔTÉ PERSONNEL */
+    .intranet-subnav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 2px solid var(--border-light);
+      padding-bottom: 0.75rem;
+    }
+
+    .subtab-btn {
+      background-color: var(--bg-alt);
+      color: var(--text-default);
+      border: 1px solid var(--border-default);
+      padding: 0.6rem 1.1rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .subtab-btn:hover {
+      background-color: var(--blue-france-soft);
+      color: var(--blue-france);
+    }
+
+    .subtab-btn.active {
+      background-color: var(--blue-france);
+      color: #ffffff;
+      border-color: var(--blue-france);
+    }
+
+    /* CARTE DE SUIVI "MES DÉMARCHES" */
+    .demarche-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--blue-france);
+      box-shadow: var(--shadow-card);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .demarche-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .demarche-ref {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--blue-france);
+      background-color: var(--blue-france-soft);
+      padding: 0.25rem 0.6rem;
+      display: inline-block;
+      margin-right: 0.5rem;
+    }
+
+    .demarche-timeline {
+      background-color: var(--bg-alt);
+      border-left: 3px solid var(--blue-france);
+      padding: 0.85rem 1rem;
+      font-size: 0.86rem;
+      margin-top: 0.75rem;
+    }
+
+    .empty-state {
+      background-color: var(--bg-alt);
+      padding: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--text-mention);
+      border-left: 3px solid var(--border-default);
+    }
+
+    .audit-list {
+      list-style: none;
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .audit-item {
+      background-color: var(--bg-alt);
+      border-left: 3px solid var(--blue-france);
+      padding: 0.6rem 0.85rem;
+      font-size: 0.82rem;
+    }
+
+    .audit-time {
+      font-weight: 700;
+      color: var(--blue-france);
+      margin-right: 0.4rem;
+    }
+
+    /* PIED DE PAGE */
+    footer {
+      border-top: 2px solid var(--blue-france);
+      background-color: var(--bg-default);
+      padding: 2.25rem 1.5rem;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      list-style: none;
+      font-size: 0.85rem;
+    }
+
+    .footer-links a {
+      color: var(--text-mention);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer-links a:hover {
+      color: var(--blue-france);
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-light);
+      padding-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.75rem;
+      color: var(--text-mention);
+    }
+
+    .footer-bottom span:not(:last-child)::after {
+      content: "|";
+      margin-left: 1rem;
+      color: var(--border-default);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <div class="brand-group">
+        <a onclick="showView('accueil')" class="fr-logo" aria-label="Accueil - République Française">
+          <div class="tricolore">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="fr-logo-text">République<br>Française</div>
+          <div class="fr-devise">Liberté • Égalité • Fraternité</div>
+        </a>
+        <div class="service-title">
+          <h1>Ministère de la Justice</h1>
+          <span class="service-subtitle">Tribunal Judiciaire de Marseille</span>
+        </div>
+      </div>
+
+      <form class="search-bar" id="search-form">
+        <input type="search" id="search-input" placeholder="Rechercher" aria-label="Rechercher">
+        <button type="submit" title="Rechercher">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <nav aria-label="Menu principal">
+      <div class="nav-container">
+        <ul class="nav-list" id="nav-menu-left">
+          <li class="nav-item">
+            <a id="nav-accueil" onclick="showView('accueil')" class="active">Accueil</a>
+          </li>
+          <li class="nav-item">
+            <a id="nav-rdv" onclick="showView('rdv')">Demande de Rendez-vous</a>
+          </li>
+          <li class="nav-item">
+            <a id="nav-candidature" onclick="showView('candidature')">Candidature</a>
+          </li>
+          <li class="nav-item">
+            <a id="nav-demarches" onclick="showView('demarches')">Mes Démarches</a>
+          </li>
+          <li class="nav-item hidden" id="nav-intranet-item">
+            <a id="nav-intranet" onclick="showView('intranet')">Espace Personnel</a>
+          </li>
+        </ul>
+
+        <div id="nav-right-guest">
+          <button type="button" id="btn-open-login" class="btn-nav-login" onclick="showView('connexion')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            Connexion
+          </button>
+        </div>
+
+        <div id="nav-right-logged" class="user-session-bar hidden">
+          <span class="user-badge" id="logged-user-label">Agent connecté</span>
+          <button type="button" class="btn-logout" onclick="logout()">Déconnexion</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenu-principal">
+
+    <!-- 1. VUE ACCUEIL -->
+    <div id="view-accueil">
+      <section class="hero-section">
+        <div class="hero-eyebrow">JURIDICTION JUDICIAIRE — RESSORT D'AIX-EN-PROVENCE</div>
+        <h2>Tribunal Judiciaire de Marseille</h2>
+        <p>
+          Juridiction de première instance de droit commun, le Tribunal Judiciaire de Marseille assure le service public de la justice au quotidien. Il tranche les litiges entre particuliers, juge les infractions pénales et veille à la protection des personnes vulnérables et des mineurs sur son ressort territorial.
+        </p>
+      </section>
+    </div>
+
+    <!-- 1B. VUE DEMANDE DE RENDEZ-VOUS (CÔTÉ CIVIL) -->
+    <div id="view-rdv" class="hidden">
+      <section class="panel-box" style="max-width: 820px; margin: 0 auto;">
+        <div class="hero-eyebrow">SERVICE D'ACCUEIL DU JUSTICIABLE — CÔTÉ CIVIL</div>
+        <h3>Demande de Rendez-vous</h3>
+        <p class="panel-subtitle">
+          Formulaire de demande de rendez-vous auprès des services du Tribunal Judiciaire de Marseille. Votre demande sera transmise directement au personnel habilité.
+        </p>
+
+        <form id="rdv-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rdv-nom">Nom</label>
+              <input type="text" id="rdv-nom" class="dsfr-input" placeholder="Ex : DUPONT" required>
+            </div>
+            <div class="form-group">
+              <label for="rdv-prenom">Prénom</label>
+              <input type="text" id="rdv-prenom" class="dsfr-input" placeholder="Ex : Claire" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rdv-email">Adresse e-mail</label>
+              <input type="email" id="rdv-email" class="dsfr-input" placeholder="claire.dupont@exemple.fr" required>
+            </div>
+            <div class="form-group">
+              <label for="rdv-telephone">Téléphone</label>
+              <input type="tel" id="rdv-telephone" class="dsfr-input" placeholder="06 00 00 00 00" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="rdv-service">Motif / Service concerné</label>
+            <select id="rdv-service" class="dsfr-input" required>
+              <option value="Affaires familiales (JAF)">Affaires familiales (JAF)</option>
+              <option value="Bureau d'aide juridictionnelle (BAJ)">Bureau d'aide juridictionnelle (BAJ)</option>
+              <option value="Service d'accueil unique du justiciable (SAUJ)">Service d'accueil unique du justiciable (SAUJ)</option>
+              <option value="Protection des majeurs / Tutelles">Protection des majeurs / Tutelles</option>
+              <option value="Greffe civil / Délivrance d'actes">Greffe civil / Délivrance d'actes</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rdv-date">Date souhaitée</label>
+              <input type="date" id="rdv-date" class="dsfr-input" required>
+            </div>
+            <div class="form-group">
+              <label for="rdv-creneau">Créneau horaire</label>
+              <select id="rdv-creneau" class="dsfr-input" required>
+                <option value="Matin (08h30 - 12h00)">Matin (08h30 - 12h00)</option>
+                <option value="Après-midi (13h30 - 16h30)">Après-midi (13h30 - 16h30)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="rdv-objet">Objet / Message</label>
+            <textarea id="rdv-objet" rows="4" class="dsfr-input" placeholder="Précisez brièvement l'objet de votre demande de rendez-vous..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary-full">
+            Envoyer la demande de rendez-vous
+          </button>
+
+          <div id="rdv-feedback" class="alert-box alert-success hidden"></div>
+        </form>
+      </section>
+    </div>
+
+    <!-- 1C. VUE CANDIDATURE (CÔTÉ CIVIL) -->
+    <div id="view-candidature" class="hidden">
+      <section class="panel-box" style="max-width: 820px; margin: 0 auto;">
+        <div class="hero-eyebrow">RESSOURCES HUMAINES & RECRUTEMENT — CÔTÉ CIVIL</div>
+        <h3>Candidature</h3>
+        <p class="panel-subtitle">
+          Déposez votre candidature pour rejoindre les services administratifs, de greffe ou d'appui du Tribunal Judiciaire de Marseille.
+        </p>
+
+        <form id="candidature-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cand-nom">Nom</label>
+              <input type="text" id="cand-nom" class="dsfr-input" placeholder="Ex : MARTIN" required>
+            </div>
+            <div class="form-group">
+              <label for="cand-prenom">Prénom</label>
+              <input type="text" id="cand-prenom" class="dsfr-input" placeholder="Ex : Lucas" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cand-email">Adresse e-mail</label>
+              <input type="email" id="cand-email" class="dsfr-input" placeholder="lucas.martin@exemple.fr" required>
+            </div>
+            <div class="form-group">
+              <label for="cand-telephone">Téléphone</label>
+              <input type="tel" id="cand-telephone" class="dsfr-input" placeholder="06 00 00 00 00" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cand-poste">Poste / Corps visé au tribunal</label>
+            <select id="cand-poste" class="dsfr-input" required>
+              <option value="Greffier / Appui au greffe">Greffier / Appui au greffe</option>
+              <option value="Adjoint administratif">Adjoint administratif</option>
+              <option value="Contractuel / Juriste assistant">Contractuel / Juriste assistant</option>
+              <option value="Stage judiciaire / Étudiant en droit">Stage judiciaire / Étudiant en droit</option>
+              <option value="Accueil & orientation du public">Accueil & orientation du public</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cand-cv">Lien vers CV ou résumé du parcours</label>
+            <input type="text" id="cand-cv" class="dsfr-input" placeholder="Ex : Master 2 Droit privé, 2 ans en cabinet d'avocats ou lien https://..." required>
+          </div>
+
+          <div class="form-group">
+            <label for="cand-motivation">Expérience / Motivation</label>
+            <textarea id="cand-motivation" rows="4" class="dsfr-input" placeholder="Présentez votre parcours, vos compétences et votre motivation..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary-full">
+            Transmettre ma candidature
+          </button>
+
+          <div id="candidature-feedback" class="alert-box alert-success hidden"></div>
+        </form>
+      </section>
+    </div>
+
+    <!-- 1D. VUE MES DÉMARCHES (SUIVI EN DIRECT CÔTÉ CIVIL) -->
+    <div id="view-demarches" class="hidden">
+      <section class="panel-box" style="max-width: 960px; margin: 0 auto;">
+        <div class="hero-eyebrow">SUIVI DES DOSSIERS EN TEMPS RÉEL — CÔTÉ CIVIL</div>
+        <h3>Mes Démarches</h3>
+        <p class="panel-subtitle">
+          Retrouvez ici la référence, le statut et le suivi de vos demandes de rendez-vous et candidatures. Toute décision du personnel (Accepter, Refuser, En attente) s'affiche automatiquement.
+        </p>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem;">
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" id="filter-demarche-all" class="subtab-btn active" onclick="setDemarcheFilter('all')">Toutes</button>
+            <button type="button" id="filter-demarche-rdv" class="subtab-btn" onclick="setDemarcheFilter('rdv')">Rendez-vous</button>
+            <button type="button" id="filter-demarche-cand" class="subtab-btn" onclick="setDemarcheFilter('cand')">Candidatures</button>
+          </div>
+          <button type="button" class="btn-outline-sm" onclick="renderMesDemarches()">Actualiser le suivi</button>
+        </div>
+
+        <div id="demarches-list-container"></div>
+      </section>
+    </div>
+
+    <!-- 2. VUE CONNEXION -->
+    <div id="view-connexion" class="hidden">
+      <div class="login-grid">
+        <div class="login-card">
+          <div>
+            <div class="info-eyebrow">
+              <svg width="16" height="16" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12" stroke="#fff" stroke-width="2"></line>
+                <circle cx="12" cy="8" r="1" fill="#fff"></circle>
+              </svg>
+              COMMENT ÇA MARCHE
+            </div>
+
+            <h2 class="login-info-title">Un identifiant et un mot de passe remis par la direction du greffe</h2>
+
+            <ul class="info-features">
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/>
+                </svg>
+                <span>L'espace agent rassemble les circulaires, notes de service, procédures, formulaires et modèles de courrier du tribunal.</span>
+              </li>
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+                <span>Les comptes sont créés depuis l'espace administration, avec le grade et l'identifiant de chaque magistrat ou agent.</span>
+              </li>
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+                </svg>
+                <span>Le mot de passe est choisi au moment de la création du compte, puis modifiable par son titulaire.</span>
+              </li>
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+                </svg>
+                <span>Chaque connexion est vérifiée et la session se ferme automatiquement au bout de dix heures.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="greffe-callout">
+            Vous n'avez pas encore de compte ? Contactez le secrétariat du greffe : les identifiants sont délivrés par la direction du tribunal.
+          </div>
+        </div>
+
+        <div class="login-card">
+          <div>
+            <div class="space-tabs">
+              <button type="button" id="tab-agent" class="space-tab active" onclick="selectLoginSpace('agent')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+                Espace agent
+              </button>
+              <button type="button" id="tab-admin" class="space-tab" onclick="selectLoginSpace('admin')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                </svg>
+                Espace administration
+              </button>
+            </div>
+
+            <form id="login-form">
+              <div class="form-group">
+                <label for="login-id">Identifiant</label>
+                <input type="text" id="login-id" class="dsfr-input" placeholder="Ex : toniandersonJC" required autocomplete="username">
+              </div>
+
+              <div class="form-group">
+                <label for="login-password">Mot de passe</label>
+                <input type="password" id="login-password" class="dsfr-input" placeholder="••••••••••" required autocomplete="current-password">
+              </div>
+
+              <button type="submit" class="btn-primary-full">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                  <polyline points="10 17 15 12 10 7"></polyline>
+                  <line x1="15" y1="12" x2="3" y2="12"></line>
+                </svg>
+                Accéder à mon espace
+              </button>
+
+              <div id="login-error" class="alert-box alert-error hidden"></div>
+            </form>
+          </div>
+
+          <div class="demo-hint">
+            <strong>Accès Direction du Greffe (par défaut) :</strong> Identifiant <code>admin</code> • Mot de passe <code>justice13</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. VUE INTRANET : CRÉATION DE COMPTE -->
+    <div id="view-intranet" class="hidden">
+      <div class="intranet-header">
+        <div>
+          <h2>Portail Intranet — Tribunal Judiciaire de Marseille</h2>
+          <p id="welcome-subtitle">Gestion des habilitations et suivi des comptes.</p>
+        </div>
+        <div class="save-actions">
+          <button type="button" class="btn-outline-sm" onclick="exportBackup()">Exporter sauvegarde (.json)</button>
+          <label class="btn-outline-sm" style="cursor:pointer;">
+            Importer sauvegarde
+            <input type="file" id="import-file-input" accept=".json" class="hidden" onchange="importBackup(event)">
+          </label>
+        </div>
+      </div>
+
+      <!-- SOUS-NAVIGATION SÉPARÉE PAR PAGE CÔTÉ PERSONNEL -->
+      <div class="intranet-subnav" role="tablist">
+        <button type="button" id="subtab-rdv" class="subtab-btn active" onclick="showStaffPage('staff-rdv')">
+          Demandes de RDV reçues
+        </button>
+        <button type="button" id="subtab-cand" class="subtab-btn" onclick="showStaffPage('staff-cand')">
+          Candidatures reçues
+        </button>
+        <button type="button" id="subtab-comptes" class="subtab-btn hidden" onclick="showStaffPage('staff-comptes')">
+          Création de compte
+        </button>
+        <button type="button" id="subtab-suivi" class="subtab-btn" onclick="showStaffPage('staff-suivi')">
+          Suivi & Sauvegarde
+        </button>
+      </div>
+
+      <!-- PAGE PERSONNEL 1 : DEMANDES DE RENDEZ-VOUS REÇUES -->
+      <section id="staff-page-rdv" class="panel-box hidden">
+        <h3>Demandes de rendez-vous reçues</h3>
+        <p class="panel-subtitle">
+          Traitez chaque demande avec Accepter, Refuser ou En attente. Le statut est immédiatement répercuté dans « Mes Démarches » côté civil.
+        </p>
+        <div id="rdv-list-container"></div>
+      </section>
+
+      <!-- PAGE PERSONNEL 2 : CANDIDATURES REÇUES -->
+      <section id="staff-page-cand" class="panel-box hidden">
+        <h3>Candidatures reçues</h3>
+        <p class="panel-subtitle">
+          Examinez les candidatures transmises et mettez à jour leur statut : Accepter, Refuser ou En attente.
+        </p>
+        <div id="candidature-list-container"></div>
+      </section>
+
+      <!-- PAGE PERSONNEL 3 : CRÉATION DE COMPTE (ADMINISTRATEUR) -->
+      <div id="staff-page-comptes" class="admin-workspace hidden">
+        <section class="panel-box" style="margin-bottom:0;">
+          <h3 id="form-panel-title">Création de compte</h3>
+          <p class="panel-subtitle" id="form-panel-subtitle">
+            Enregistrement d'un nouvel agent, greffier ou magistrat au sein du Tribunal Judiciaire de Marseille.
+          </p>
+
+          <form id="account-form">
+            <input type="hidden" id="edit-index" value="-1">
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="acc-nom">Nom</label>
+                <input type="text" id="acc-nom" class="dsfr-input" placeholder="Ex : ANDERSON" required>
+              </div>
+              <div class="form-group">
+                <label for="acc-prenom">Prénom</label>
+                <input type="text" id="acc-prenom" class="dsfr-input" placeholder="Ex : Toni" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="acc-grade">Grade / Fonction</label>
+              <select id="acc-grade" class="dsfr-input" required>
+                <option value="Magistrat du siège">Magistrat du siège</option>
+                <option value="Procureur / Substitut">Procureur / Substitut</option>
+                <option value="Directeur des services de greffe">Directeur des services de greffe</option>
+                <option value="Greffier">Greffier</option>
+                <option value="Adjoint administratif">Adjoint administratif</option>
+                <option value="Agent de sécurité / Surveillant">Agent de sécurité / Surveillant</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="acc-identifiant">Identifiant attribué</label>
+                <input type="text" id="acc-identifiant" class="dsfr-input" placeholder="Ex : toniandersonJC" required>
+              </div>
+              <div class="form-group">
+                <label for="acc-password">Mot de passe</label>
+                <input type="password" id="acc-password" class="dsfr-input" placeholder="Mot de passe" required>
+              </div>
+            </div>
+
+            <label class="checkbox-group" for="acc-is-admin">
+              <input type="checkbox" id="acc-is-admin">
+              <div>
+                <span class="checkbox-label-text">Accès Administrateur (Création de compte)</span>
+                <span class="checkbox-subtext">Si coché, ce compte a accès à l'onglet Création de compte et à la gestion du personnel. Sinon, accès Espace agent uniquement.</span>
+              </div>
+            </label>
+
+            <button type="submit" id="btn-submit-account" class="btn-primary-full">
+              Valider la création du compte
+            </button>
+
+            <button type="button" id="btn-cancel-edit" class="btn-secondary-cancel hidden" onclick="resetAccountForm()">
+              Annuler la modification
+            </button>
+
+            <div id="account-feedback" class="alert-box alert-success hidden"></div>
+          </form>
+        </section>
+
+        <section class="panel-box" style="margin-bottom:0;">
+          <h3>Comptes enregistrés</h3>
+          <p class="panel-subtitle">
+            Modification, suppression ou vérification des habilitations.
+          </p>
+
+          <table class="accounts-table">
+            <thead>
+              <tr>
+                <th>Identifiant</th>
+                <th>Agent & Grade</th>
+                <th>Rôle</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="accounts-table-body"></tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- PAGE PERSONNEL 4 : SUIVI & SAUVEGARDE -->
+      <section id="staff-page-suivi" class="panel-box hidden">
+        <h3>Suivi & Sauvegarde</h3>
+        <p class="panel-subtitle">
+          Journal d'activité horodaté et sauvegarde locale des démarches et habilitations.
+        </p>
+        <ul class="audit-list" id="audit-list"></ul>
+      </section>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="fr-logo">
+          <div class="tricolore">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="fr-logo-text">République<br>Française</div>
+        </div>
+        <ul class="footer-links">
+          <li><a href="https://www.legifrance.gouv.fr" target="_blank" rel="noopener">legifrance.gouv.fr</a></li>
+          <li><a href="https://www.gouvernement.fr" target="_blank" rel="noopener">gouvernement.fr</a></li>
+          <li><a href="https://www.service-public.fr" target="_blank" rel="noopener">service-public.fr</a></li>
+          <li><a href="https://www.data.gouv.fr" target="_blank" rel="noopener">data.gouv.fr</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>Plan du site</span>
+        <span>Accessibilité : partiellement conforme</span>
+        <span>Mentions légales</span>
+        <span>Données personnelles</span>
+        <span>Gestion des cookies</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_ACCOUNTS_KEY = "tj_marseille_accounts_v2";
+    const STORAGE_AUDIT_KEY = "tj_marseille_audit_v2";
+    const STORAGE_RDV_KEY = "tj_marseille_rdv_v1";
+    const STORAGE_CAND_KEY = "tj_marseille_candidatures_v1";
+
+    const DEFAULT_ACCOUNTS = [
+      {
+        identifiant: "admin",
+        password: "justice13",
+        nom: "GREFFE",
+        prenom: "Direction",
+        grade: "Directeur des services de greffe",
+        isAdmin: true
+      },
+      {
+        identifiant: "toniandersonJC",
+        password: "justice13",
+        nom: "ANDERSON",
+        prenom: "Toni",
+        grade: "Greffier",
+        isAdmin: false
+      }
+    ];
+
+    let accounts = [];
+    let auditLogs = [];
+    let rdvList = [];
+    let candidatureList = [];
+    let selectedLoginSpace = "agent";
+    let currentUser = null;
+    let currentStaffPage = "staff-rdv";
+    let demarcheFilter = "all";
+    let memoryFallbackStore = {};
+    let liveChannel = null;
+
+    function readStore(key) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        if (raw !== null) return raw;
+      } catch (e) {
+        // Fallback vers stockage mémoire si localStorage est bloqué
+      }
+      return memoryFallbackStore[key] || null;
+    }
+
+    function writeStore(key, value) {
+      memoryFallbackStore[key] = value;
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {
+        // Fallback mémoire actif
+      }
+    }
+
+    function loadAllStateFromStore() {
+      try {
+        accounts = JSON.parse(readStore(STORAGE_ACCOUNTS_KEY)) || [...DEFAULT_ACCOUNTS];
+        auditLogs = JSON.parse(readStore(STORAGE_AUDIT_KEY)) || [];
+        rdvList = JSON.parse(readStore(STORAGE_RDV_KEY)) || [];
+        candidatureList = JSON.parse(readStore(STORAGE_CAND_KEY)) || [];
+      } catch (e) {
+        accounts = [...DEFAULT_ACCOUNTS];
+        auditLogs = [];
+        rdvList = [];
+        candidatureList = [];
+      }
+    }
+
+    function refreshAllLiveUI() {
+      if (currentUser) {
+        const updatedCurrent = accounts.find(
+          (acc) => acc.identifiant.toLowerCase() === currentUser.identifiant.toLowerCase()
+        );
+        if (updatedCurrent) {
+          currentUser = updatedCurrent;
+          document.getElementById("logged-user-label").textContent = `${currentUser.prenom} ${currentUser.nom} (${currentUser.isAdmin ? "Administrateur" : currentUser.grade})`;
+          document.getElementById("welcome-subtitle").textContent = `Connecté en tant que ${currentUser.prenom} ${currentUser.nom} — ${currentUser.grade}.`;
+          document.getElementById("subtab-comptes")?.classList.toggle("hidden", !currentUser.isAdmin);
+          if (!currentUser.isAdmin && currentStaffPage === "staff-comptes") {
+            showStaffPage("staff-rdv");
+          }
+        } else {
+          logout();
+          return;
+        }
+      }
+
+      renderAccountsTable();
+      renderSubmissions();
+      renderAuditList();
+      renderMesDemarches();
+    }
+
+    function broadcastLiveSync() {
+      try {
+        if (liveChannel) {
+          liveChannel.postMessage({ type: "TJ_MARSEILLE_LIVE_SYNC", at: Date.now() });
+        }
+      } catch (e) {
+        // Ignorer si BroadcastChannel indisponible
+      }
+    }
+
+    loadAllStateFromStore();
+
+    try {
+      if ("BroadcastChannel" in window) {
+        liveChannel = new BroadcastChannel("tj_marseille_live_channel");
+        liveChannel.onmessage = () => {
+          loadAllStateFromStore();
+          refreshAllLiveUI();
+        };
+      }
+    } catch (e) {
+      // Ignorer si BroadcastChannel indisponible
+    }
+
+    window.addEventListener("storage", (event) => {
+      if ([STORAGE_ACCOUNTS_KEY, STORAGE_AUDIT_KEY, STORAGE_RDV_KEY, STORAGE_CAND_KEY].includes(event.key)) {
+        loadAllStateFromStore();
+        refreshAllLiveUI();
+      }
+    });
+
+    function persistAll(shouldBroadcast = true) {
+      writeStore(STORAGE_ACCOUNTS_KEY, JSON.stringify(accounts));
+      writeStore(STORAGE_AUDIT_KEY, JSON.stringify(auditLogs));
+      writeStore(STORAGE_RDV_KEY, JSON.stringify(rdvList));
+      writeStore(STORAGE_CAND_KEY, JSON.stringify(candidatureList));
+      if (shouldBroadcast) {
+        broadcastLiveSync();
+      }
+    }
+
+    function addAuditLog(message) {
+      const now = new Date();
+      const time = now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      const date = now.toLocaleDateString("fr-FR");
+      auditLogs.unshift({ time: `${date} ${time}`, message });
+      if (auditLogs.length > 50) auditLogs.pop();
+      persistAll();
+      if (typeof renderAuditList === "function") {
+        renderAuditList();
+      }
+    }
+
+    function getStatusClass(status) {
+      if (status === "Accepter") return "status-accepte";
+      if (status === "Refuser") return "status-refuse";
+      return "status-attente";
+    }
+
+    function getCardStatusClass(status) {
+      if (status === "Accepter") return "card-accepte";
+      if (status === "Refuser") return "card-refuse";
+      return "card-attente";
+    }
+
+    function showView(viewName) {
+      loadAllStateFromStore();
+
+      const views = {
+        accueil: document.getElementById("view-accueil"),
+        rdv: document.getElementById("view-rdv"),
+        candidature: document.getElementById("view-candidature"),
+        demarches: document.getElementById("view-demarches"),
+        connexion: document.getElementById("view-connexion"),
+        intranet: document.getElementById("view-intranet")
+      };
+
+      Object.values(views).forEach((el) => {
+        if (el) el.classList.add("hidden");
+      });
+
+      const navLinks = {
+        accueil: document.getElementById("nav-accueil"),
+        rdv: document.getElementById("nav-rdv"),
+        candidature: document.getElementById("nav-candidature"),
+        demarches: document.getElementById("nav-demarches"),
+        intranet: document.getElementById("nav-intranet")
+      };
+
+      Object.values(navLinks).forEach((el) => {
+        if (el) el.classList.remove("active");
+      });
+
+      const loginBtn = document.getElementById("btn-open-login");
+      if (loginBtn) loginBtn.classList.remove("active-btn");
+
+      if (viewName === "intranet") {
+        if (!currentUser) {
+          if (views.connexion) views.connexion.classList.remove("hidden");
+          if (loginBtn) loginBtn.classList.add("active-btn");
+          return;
+        }
+        if (views.intranet) views.intranet.classList.remove("hidden");
+        if (navLinks.intranet) navLinks.intranet.classList.add("active");
+        showStaffPage(currentStaffPage || "staff-rdv");
+        refreshAllLiveUI();
+        return;
+      }
+
+      if (views[viewName]) {
+        views[viewName].classList.remove("hidden");
+      }
+      if (navLinks[viewName]) {
+        navLinks[viewName].classList.add("active");
+      }
+      if (viewName === "connexion" && loginBtn) {
+        loginBtn.classList.add("active-btn");
+        const errorBox = document.getElementById("login-error");
+        if (errorBox) errorBox.classList.add("hidden");
+      }
+      if (viewName === "demarches") {
+        renderMesDemarches();
+      }
+    }
+
+    function showStaffPage(pageId) {
+      if (!currentUser) {
+        showView("connexion");
+        return;
+      }
+
+      if (pageId === "staff-comptes" && !currentUser.isAdmin) {
+        pageId = "staff-rdv";
+      }
+
+      currentStaffPage = pageId;
+
+      const pages = {
+        "staff-rdv": document.getElementById("staff-page-rdv"),
+        "staff-cand": document.getElementById("staff-page-cand"),
+        "staff-comptes": document.getElementById("staff-page-comptes"),
+        "staff-suivi": document.getElementById("staff-page-suivi")
+      };
+
+      Object.values(pages).forEach((el) => {
+        if (el) el.classList.add("hidden");
+      });
+
+      const subtabs = {
+        "staff-rdv": document.getElementById("subtab-rdv"),
+        "staff-cand": document.getElementById("subtab-cand"),
+        "staff-comptes": document.getElementById("subtab-comptes"),
+        "staff-suivi": document.getElementById("subtab-suivi")
+      };
+
+      Object.values(subtabs).forEach((el) => {
+        if (el) el.classList.remove("active");
+      });
+
+      if (pages[pageId]) pages[pageId].classList.remove("hidden");
+      if (subtabs[pageId]) subtabs[pageId].classList.add("active");
+
+      refreshAllLiveUI();
+    }
+
+    function selectLoginSpace(space) {
+      selectedLoginSpace = space;
+      document.getElementById("tab-agent")?.classList.toggle("active", space === "agent");
+      document.getElementById("tab-admin")?.classList.toggle("active", space === "admin");
+      const errorBox = document.getElementById("login-error");
+      if (errorBox) errorBox.classList.add("hidden");
+    }
+
+    document.getElementById("login-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      loadAllStateFromStore();
+
+      const idInput = document.getElementById("login-id").value.trim();
+      const passInput = document.getElementById("login-password").value;
+      const errorBox = document.getElementById("login-error");
+
+      const found = accounts.find(
+        (acc) => acc.identifiant.toLowerCase() === idInput.toLowerCase() && acc.password === passInput
+      );
+
+      if (!found) {
+        if (errorBox) {
+          errorBox.textContent = "Identifiant ou mot de passe incorrect.";
+          errorBox.classList.remove("hidden");
+        }
+        return;
+      }
+
+      if (selectedLoginSpace === "admin" && !found.isAdmin) {
+        if (errorBox) {
+          errorBox.textContent = "Ce compte n'a pas l'accès Administration activé.";
+          errorBox.classList.remove("hidden");
+        }
+        return;
+      }
+
+      currentUser = found;
+      if (errorBox) errorBox.classList.add("hidden");
+
+      document.getElementById("nav-right-guest")?.classList.add("hidden");
+      document.getElementById("nav-right-logged")?.classList.remove("hidden");
+      document.getElementById("nav-intranet-item")?.classList.remove("hidden");
+      document.getElementById("subtab-comptes")?.classList.toggle("hidden", !found.isAdmin);
+
+      document.getElementById("logged-user-label").textContent = `${found.prenom} ${found.nom} (${found.isAdmin ? "Administrateur" : found.grade})`;
+      document.getElementById("welcome-subtitle").textContent = `Connecté en tant que ${found.prenom} ${found.nom} — ${found.grade}.`;
+
+      addAuditLog(`Connexion de ${found.identifiant} (${found.isAdmin ? "Administrateur" : "Agent"})`);
+      showView("intranet");
+      showStaffPage("staff-rdv");
+    });
+
+    function logout() {
+      if (currentUser) {
+        addAuditLog(`Déconnexion de ${currentUser.identifiant}`);
+      }
+      currentUser = null;
+      if (typeof resetAccountForm === "function") {
+        resetAccountForm();
+      }
+      document.getElementById("login-form")?.reset();
+      document.getElementById("nav-right-guest")?.classList.remove("hidden");
+      document.getElementById("nav-right-logged")?.classList.add("hidden");
+      document.getElementById("nav-intranet-item")?.classList.add("hidden");
+      document.getElementById("subtab-comptes")?.classList.add("hidden");
+      showView("accueil");
+    }
+
+    // SOUMISSION DEMANDE DE RENDEZ-VOUS (CÔTÉ CIVIL)
+    document.getElementById("rdv-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      loadAllStateFromStore();
+
+      const now = new Date();
+      const ref = `RDV-${now.getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+      const nom = document.getElementById("rdv-nom").value.trim().toUpperCase();
+      const prenom = document.getElementById("rdv-prenom").value.trim();
+      const email = document.getElementById("rdv-email").value.trim();
+      const telephone = document.getElementById("rdv-telephone").value.trim();
+      const service = document.getElementById("rdv-service").value;
+      const dateSouhaitee = document.getElementById("rdv-date").value;
+      const creneau = document.getElementById("rdv-creneau").value;
+      const objet = document.getElementById("rdv-objet").value.trim();
+
+      const item = {
+        ref,
+        type: "rdv",
+        nom,
+        prenom,
+        email,
+        telephone,
+        service,
+        dateSouhaitee,
+        creneau,
+        objet,
+        status: "En attente",
+        createdAt: `${now.toLocaleDateString("fr-FR")} ${now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`,
+        history: [`${now.toLocaleDateString("fr-FR")} ${now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })} — Demande transmise (En attente)`]
+      };
+
+      rdvList.unshift(item);
+      addAuditLog(`Nouvelle demande de RDV (${ref}) — ${prenom} ${nom}`);
+      persistAll();
+      refreshAllLiveUI();
+
+      const feedback = document.getElementById("rdv-feedback");
+      if (feedback) {
+        feedback.className = "alert-box alert-success";
+        feedback.textContent = `Demande enregistrée sous la référence ${ref}. Vous pouvez suivre son statut dans « Mes Démarches ».`;
+        feedback.classList.remove("hidden");
+      }
+      e.target.reset();
+    });
+
+    // SOUMISSION CANDIDATURE (CÔTÉ CIVIL)
+    document.getElementById("candidature-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      loadAllStateFromStore();
+
+      const now = new Date();
+      const ref = `CAND-${now.getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+      const nom = document.getElementById("cand-nom").value.trim().toUpperCase();
+      const prenom = document.getElementById("cand-prenom").value.trim();
+      const email = document.getElementById("cand-email").value.trim();
+      const telephone = document.getElementById("cand-telephone").value.trim();
+      const poste = document.getElementById("cand-poste").value;
+      const cv = document.getElementById("cand-cv").value.trim();
+      const motivation = document.getElementById("cand-motivation").value.trim();
+
+      const item = {
+        ref,
+        type: "cand",
+        nom,
+        prenom,
+        email,
+        telephone,
+        poste,
+        cv,
+        motivation,
+        status: "En attente",
+        createdAt: `${now.toLocaleDateString("fr-FR")} ${now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`,
+        history: [`${now.toLocaleDateString("fr-FR")} ${now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })} — Candidature transmise (En attente)`]
+      };
+
+      candidatureList.unshift(item);
+      addAuditLog(`Nouvelle candidature (${ref}) — ${prenom} ${nom}`);
+      persistAll();
+      refreshAllLiveUI();
+
+      const feedback = document.getElementById("candidature-feedback");
+      if (feedback) {
+        feedback.className = "alert-box alert-success";
+        feedback.textContent = `Candidature enregistrée sous la référence ${ref}. Suivez son évolution dans « Mes Démarches ».`;
+        feedback.classList.remove("hidden");
+      }
+      e.target.reset();
+    });
+
+    // MISE À JOUR DU STATUT CÔTÉ PERSONNEL (Accepter / Refuser / En attente)
+    function updateSubmissionStatus(kind, index, newStatus) {
+      loadAllStateFromStore();
+      const list = kind === "rdv" ? rdvList : candidatureList;
+      const target = list[index];
+      if (!target) return;
+
+      const now = new Date();
+      const stamp = `${now.toLocaleDateString("fr-FR")} ${now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`;
+      const actor = currentUser ? currentUser.identifiant : "Personnel";
+
+      target.status = newStatus;
+      target.history = target.history || [];
+      target.history.unshift(`${stamp} — Statut : ${newStatus} (par ${actor})`);
+
+      addAuditLog(`Mise à jour ${target.ref} -> ${newStatus}`);
+      persistAll();
+      refreshAllLiveUI();
+    }
+
+    function deleteSubmission(kind, index) {
+      loadAllStateFromStore();
+      const list = kind === "rdv" ? rdvList : candidatureList;
+      const target = list[index];
+      if (!target) return;
+
+      list.splice(index, 1);
+      addAuditLog(`Suppression du dossier ${target.ref}`);
+      persistAll();
+      refreshAllLiveUI();
+    }
+
+    function renderSubmissions() {
+      const rdvContainer = document.getElementById("rdv-list-container");
+      const candContainer = document.getElementById("candidature-list-container");
+
+      if (rdvContainer) {
+        if (!rdvList.length) {
+          rdvContainer.innerHTML = `<div class="empty-state">Aucune demande de rendez-vous reçue pour le moment.</div>`;
+        } else {
+          rdvContainer.innerHTML = rdvList.map((item, idx) => `
+            <article class="submission-card ${getCardStatusClass(item.status)}">
+              <div class="submission-top">
+                <div class="submission-title">${item.ref} — ${item.prenom} ${item.nom}</div>
+                <span class="status-badge ${getStatusClass(item.status)}">${item.status}</span>
+              </div>
+              <div class="submission-meta">Reçue le ${item.createdAt} • Service : ${item.service}</div>
+              <div class="dossier-fields-grid">
+                <div><span class="dossier-field-label">E-mail</span><span class="dossier-field-value">${item.email}</span></div>
+                <div><span class="dossier-field-label">Téléphone</span><span class="dossier-field-value">${item.telephone}</span></div>
+                <div><span class="dossier-field-label">Date souhaitée</span><span class="dossier-field-value">${item.dateSouhaitee || "-"}</span></div>
+                <div><span class="dossier-field-label">Créneau</span><span class="dossier-field-value">${item.creneau || "-"}</span></div>
+              </div>
+              <div class="submission-body">${item.objet}</div>
+              <div class="submission-controls">
+                <select class="status-select" onchange="updateSubmissionStatus('rdv', ${idx}, this.value)">
+                  <option value="En attente" ${item.status === "En attente" ? "selected" : ""}>En attente</option>
+                  <option value="Accepter" ${item.status === "Accepter" ? "selected" : ""}>Accepter</option>
+                  <option value="Refuser" ${item.status === "Refuser" ? "selected" : ""}>Refuser</option>
+                </select>
+                <button type="button" class="btn-delete-sm" onclick="deleteSubmission('rdv', ${idx})">Supprimer</button>
+              </div>
+            </article>
+          `).join("");
+        }
+      }
+
+      if (candContainer) {
+        if (!candidatureList.length) {
+          candContainer.innerHTML = `<div class="empty-state">Aucune candidature reçue pour le moment.</div>`;
+        } else {
+          candContainer.innerHTML = candidatureList.map((item, idx) => `
+            <article class="submission-card ${getCardStatusClass(item.status)}">
+              <div class="submission-top">
+                <div class="submission-title">${item.ref} — ${item.prenom} ${item.nom}</div>
+                <span class="status-badge ${getStatusClass(item.status)}">${item.status}</span>
+              </div>
+              <div class="submission-meta">Reçue le ${item.createdAt} • Poste visé : ${item.poste}</div>
+              <div class="dossier-fields-grid">
+                <div><span class="dossier-field-label">E-mail</span><span class="dossier-field-value">${item.email}</span></div>
+                <div><span class="dossier-field-label">Téléphone</span><span class="dossier-field-value">${item.telephone}</span></div>
+                <div style="grid-column: 1 / -1;"><span class="dossier-field-label">CV / Parcours</span><span class="dossier-field-value">${item.cv || "-"}</span></div>
+              </div>
+              <div class="submission-body">${item.motivation}</div>
+              <div class="submission-controls">
+                <select class="status-select" onchange="updateSubmissionStatus('cand', ${idx}, this.value)">
+                  <option value="En attente" ${item.status === "En attente" ? "selected" : ""}>En attente</option>
+                  <option value="Accepter" ${item.status === "Accepter" ? "selected" : ""}>Accepter</option>
+                  <option value="Refuser" ${item.status === "Refuser" ? "selected" : ""}>Refuser</option>
+                </select>
+                <button type="button" class="btn-delete-sm" onclick="deleteSubmission('cand', ${idx})">Supprimer</button>
+              </div>
+            </article>
+          `).join("");
+        }
+      }
+    }
+
+    function setDemarcheFilter(filter) {
+      demarcheFilter = filter;
+      document.getElementById("filter-demarche-all")?.classList.toggle("active", filter === "all");
+      document.getElementById("filter-demarche-rdv")?.classList.toggle("active", filter === "rdv");
+      document.getElementById("filter-demarche-cand")?.classList.toggle("active", filter === "cand");
+      renderMesDemarches();
+    }
+
+    function renderMesDemarches() {
+      loadAllStateFromStore();
+      const container = document.getElementById("demarches-list-container");
+      if (!container) return;
+
+      const combined = [
+        ...rdvList.map((d) => ({ ...d, kindLabel: "Demande de Rendez-vous", detail: `${d.service} — ${d.dateSouhaitee || ""} (${d.creneau || ""})` })),
+        ...candidatureList.map((c) => ({ ...c, kindLabel: "Candidature", detail: `Poste visé : ${c.poste}` }))
+      ].filter((item) => demarcheFilter === "all" || item.type === demarcheFilter);
+
+      if (!combined.length) {
+        container.innerHTML = `<div class="empty-state">Aucune démarche enregistrée pour le moment. Utilisez « Demande de Rendez-vous » ou « Candidature » pour soumettre un dossier.</div>`;
+        return;
+      }
+
+      container.innerHTML = combined.map((item) => `
+        <article class="demarche-card ${getCardStatusClass(item.status)}">
+          <div class="demarche-header">
+            <div>
+              <span class="demarche-ref">${item.ref}</span>
+              <strong>${item.kindLabel} — ${item.prenom} ${item.nom}</strong>
+            </div>
+            <span class="status-badge ${getStatusClass(item.status)}">${item.status}</span>
+          </div>
+          <div class="submission-meta">Déposée le ${item.createdAt} • ${item.detail}</div>
+          <div class="demarche-timeline">
+            <strong>Suivi du dossier :</strong>
+            <ul style="margin-top:0.35rem; padding-left:1.2rem;">
+              ${(item.history || [`${item.createdAt} — Statut : ${item.status}`]).map((h) => `<li>${h}</li>`).join("")}
+            </ul>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // CRÉATION OU MODIFICATION D'UN COMPTE
+    document.getElementById("account-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      loadAllStateFromStore();
+
+      const editIdx = parseInt(document.getElementById("edit-index").value, 10);
+      const nom = document.getElementById("acc-nom").value.trim().toUpperCase();
+      const prenom = document.getElementById("acc-prenom").value.trim();
+      const grade = document.getElementById("acc-grade").value;
+      const identifiant = document.getElementById("acc-identifiant").value.trim();
+      const password = document.getElementById("acc-password").value;
+      const isAdmin = document.getElementById("acc-is-admin").checked;
+      const feedback = document.getElementById("account-feedback");
+
+      const duplicate = accounts.some(
+        (acc, idx) => idx !== editIdx && acc.identifiant.toLowerCase() === identifiant.toLowerCase()
+      );
+      if (duplicate) {
+        if (feedback) {
+          feedback.className = "alert-box alert-error";
+          feedback.textContent = `L'identifiant "${identifiant}" est déjà utilisé.`;
+          feedback.classList.remove("hidden");
+        }
+        return;
+      }
+
+      if (editIdx === -1) {
+        accounts.push({ identifiant, password, nom, prenom, grade, isAdmin });
+        addAuditLog(`Création du compte "${identifiant}" (${isAdmin ? "Administrateur" : "Agent"})`);
+        if (feedback) {
+          feedback.className = "alert-box alert-success";
+          feedback.textContent = `Compte "${identifiant}" créé (${isAdmin ? "Administrateur" : "Agent"}). Connexion immédiate active.`;
+          feedback.classList.remove("hidden");
+        }
+      } else {
+        const oldId = accounts[editIdx].identifiant;
+        accounts[editIdx] = { identifiant, password, nom, prenom, grade, isAdmin };
+        if (currentUser && currentUser.identifiant === oldId) {
+          currentUser = accounts[editIdx];
+        }
+        addAuditLog(`Modification du compte "${identifiant}" (${isAdmin ? "Administrateur" : "Agent"})`);
+        if (feedback) {
+          feedback.className = "alert-box alert-success";
+          feedback.textContent = `Compte "${identifiant}" mis à jour.`;
+          feedback.classList.remove("hidden");
+        }
+      }
+
+      persistAll();
+      refreshAllLiveUI();
+      resetAccountForm(true);
+
+      const errorBox = document.getElementById("login-error");
+      if (errorBox) errorBox.classList.add("hidden");
+    });
+
+    function editAccount(index) {
+      loadAllStateFromStore();
+      const acc = accounts[index];
+      if (!acc) return;
+
+      document.getElementById("edit-index").value = index;
+      document.getElementById("acc-nom").value = acc.nom;
+      document.getElementById("acc-prenom").value = acc.prenom;
+      document.getElementById("acc-grade").value = acc.grade;
+      document.getElementById("acc-identifiant").value = acc.identifiant;
+      document.getElementById("acc-password").value = acc.password;
+      document.getElementById("acc-is-admin").checked = Boolean(acc.isAdmin);
+
+      document.getElementById("form-panel-title").textContent = `Modifier le compte : ${acc.identifiant}`;
+      document.getElementById("btn-submit-account").textContent = "Enregistrer les modifications";
+      document.getElementById("btn-cancel-edit")?.classList.remove("hidden");
+      document.getElementById("account-feedback")?.classList.add("hidden");
+    }
+
+    function deleteAccount(index) {
+      loadAllStateFromStore();
+      const target = accounts[index];
+      if (!target) return;
+
+      if (currentUser && currentUser.identifiant === target.identifiant) {
+        const feedback = document.getElementById("account-feedback");
+        if (feedback) {
+          feedback.className = "alert-box alert-error";
+          feedback.textContent = "Impossible de supprimer le compte actuellement connecté.";
+          feedback.classList.remove("hidden");
+        }
+        return;
+      }
+
+      accounts.splice(index, 1);
+      addAuditLog(`Suppression du compte "${target.identifiant}"`);
+      persistAll();
+      refreshAllLiveUI();
+      resetAccountForm();
+    }
+
+    function resetAccountForm(keepFeedback = false) {
+      document.getElementById("account-form")?.reset();
+      document.getElementById("edit-index").value = "-1";
+      document.getElementById("form-panel-title").textContent = "Création de compte";
+      document.getElementById("btn-submit-account").textContent = "Valider la création du compte";
+      document.getElementById("btn-cancel-edit")?.classList.add("hidden");
+      if (!keepFeedback) {
+        document.getElementById("account-feedback")?.classList.add("hidden");
+      }
+    }
+
+    function renderAccountsTable() {
+      const tbody = document.getElementById("accounts-table-body");
+      if (!tbody) return;
+
+      tbody.innerHTML = accounts.map((acc, idx) => `
+        <tr>
+          <td><strong>${acc.identifiant}</strong></td>
+          <td>${acc.prenom} ${acc.nom}<br><small style="color:#666">${acc.grade}</small></td>
+          <td><span class="role-tag">${acc.isAdmin ? "Administrateur" : "Agent"}</span></td>
+          <td>
+            <div class="action-btns">
+              <button type="button" class="btn-edit-sm" onclick="editAccount(${idx})">Modifier</button>
+              <button type="button" class="btn-delete-sm" onclick="deleteAccount(${idx})">Supprimer</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderAuditList() {
+      const list = document.getElementById("audit-list");
+      if (!list) return;
+
+      if (!auditLogs.length) {
+        list.innerHTML = `<li class="audit-item">Aucune action enregistrée pour le moment.</li>`;
+        return;
+      }
+      list.innerHTML = auditLogs.map((log) => `
+        <li class="audit-item">
+          <span class="audit-time">[${log.time}]</span>
+          <span>${log.message}</span>
+        </li>
+      `).join("");
+    }
+
+    function exportBackup() {
+      loadAllStateFromStore();
+      const data = JSON.stringify({ accounts, auditLogs, rdvList, candidatureList }, null, 2);
+      const blob = new Blob([data], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sauvegarde-justice-marseille.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      addAuditLog("Exportation d'une sauvegarde JSON");
+    }
+
+    function importBackup(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed.accounts)) accounts = parsed.accounts;
+          if (Array.isArray(parsed.auditLogs)) auditLogs = parsed.auditLogs;
+          if (Array.isArray(parsed.rdvList)) rdvList = parsed.rdvList;
+          if (Array.isArray(parsed.candidatureList)) candidatureList = parsed.candidatureList;
+          persistAll();
+          refreshAllLiveUI();
+          addAuditLog("Restauration d'une sauvegarde JSON");
+        } catch (err) {
+          console.error("Fichier JSON invalide", err);
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    document.getElementById("search-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+    });
+
+    refreshAllLiveUI();
+  </script>
+</body>
+</html>
